@@ -185,9 +185,38 @@ https://dinesmart-production-987b63c0.up.railway.app/
 
 Hosting availability depends on Railway usage limits and the active hosting plan.
 
+
 ## 📸 Project Screenshots
 
-Screenshots of the homepage, restaurant dashboard, QR menu, kitchen management, and ordering assistant will be added here.
+### 1. Homepage
+![Homepage](images/screenshots/01-homepage.png)
+
+### 2. Platform Features
+![Features](images/screenshots/02-features.png)
+
+### 3. Restaurant Owner Dashboard
+![Dashboard](images/screenshots/03-dashboard.png)
+
+### 4. Table QR Code Management
+![QR Management](images/screenshots/04-qr-management.png)
+
+### 5. Customer Digital Menu
+![Customer Menu](images/screenshots/05-customer-menu.png)
+
+### 6. Live Kitchen Management
+![Kitchen Management](images/screenshots/06-kitchen.png)
+
+### 7. Smart Menu Assistant
+![AI Assistant](images/screenshots/07-ai-assistant.png)
+
+### 8. Restaurant Analytics
+![Analytics](images/screenshots/08-analytics.png)
+
+### 9. Menu Management
+![Menu Management](images/screenshots/09-menu-management.png)
+
+> Screenshots represent a demonstration restaurant using sample data.
+
 
 ## 📈 Future Enhancements
 
