@@ -1,0 +1,1517 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="robots" content="noindex, nofollow">
+
+    <title>Owner Dashboard | DineSmart</title>
+
+    <!-- GOOGLE FONTS -->
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap">
+
+    <!-- DASHBOARD CSS -->
+
+    <link rel="stylesheet"
+          href="css/dashboard.css">
+
+    <!-- KEEP DASHBOARD HIDDEN UNTIL VERIFIED -->
+
+    <style>
+        [hidden] {
+            display: none !important;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ======================================
+         SESSION VERIFICATION SCREEN
+    ======================================= -->
+
+    <div class="dashboard-loader"
+         id="dashboardLoader"
+         role="status"
+         aria-live="polite">
+
+        <div class="loader-content">
+
+            <div class="loader-logo">
+
+                <i data-lucide="chef-hat"></i>
+
+            </div>
+
+            <h2>Dine<span>Smart</span></h2>
+
+            <div class="dashboard-spinner"></div>
+
+            <p id="dashboardLoaderText">
+
+                Verifying your session...
+
+            </p>
+
+            <a href="login.html">
+
+                Return to Login
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- ======================================
+         MAIN DASHBOARD
+    ======================================= -->
+
+    <div class="owner-dashboard"
+         id="ownerDashboard"
+         hidden>
+
+
+        <!-- ==================================
+             MOBILE SIDEBAR OVERLAY
+        =================================== -->
+
+        <div class="sidebar-overlay"
+             id="sidebarOverlay"
+             hidden>
+        </div>
+
+
+        <!-- ==================================
+             SIDEBAR
+        =================================== -->
+
+        <aside class="owner-sidebar"
+               id="ownerSidebar">
+
+            <!-- BRAND -->
+
+            <a href="dashboard.html"
+               class="owner-brand">
+
+                <div class="owner-brand-icon">
+
+                    <i data-lucide="chef-hat"></i>
+
+                </div>
+
+                <div>
+
+                    <h2>Dine<span>Smart</span></h2>
+
+                    <small>Owner Workspace</small>
+
+                </div>
+
+            </a>
+
+
+            <!-- RESTAURANT PROFILE -->
+
+            <div class="sidebar-restaurant">
+
+                <div class="restaurant-avatar">
+
+                    <i data-lucide="store"></i>
+
+                </div>
+
+                <div class="sidebar-restaurant-info">
+
+                    <h4 id="sidebarRestaurantName">
+
+                        Restaurant
+
+                    </h4>
+
+                    <span>
+
+                        Owner Account
+
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- SIDEBAR NAVIGATION -->
+
+            <p class="owner-nav-label">
+
+                WORKSPACE
+
+            </p>
+
+            <nav class="owner-navigation"
+                 aria-label="Dashboard navigation">
+
+                <button type="button"
+                        class="owner-nav-item active"
+                        data-page="overview"
+                        aria-current="page">
+
+                    <i data-lucide="layout-dashboard"></i>
+
+                    <span>Overview</span>
+
+                </button>
+
+                <button type="button"
+                        class="owner-nav-item"
+                        data-page="menu"
+                        disabled>
+
+                    <i data-lucide="utensils"></i>
+
+                    <span>Menu Management</span>
+
+                </button>
+
+                <button type="button"
+                        class="owner-nav-item"
+                        data-page="orders"
+                        disabled>
+
+                    <i data-lucide="shopping-bag"></i>
+
+                    <span>Orders</span>
+
+                </button>
+
+                <button type="button"
+                        class="owner-nav-item"
+                        data-page="kitchen"
+                        disabled>
+
+                    <i data-lucide="chef-hat"></i>
+
+                    <span>Kitchen Display</span>
+
+                </button>
+
+                <button type="button"
+                        class="owner-nav-item"
+                        data-page="qr"
+                        disabled>
+
+                    <i data-lucide="qr-code"></i>
+
+                    <span>QR Codes</span>
+
+                </button>
+
+                <button type="button"
+                        class="owner-nav-item"
+                        data-page="customers"
+                        disabled>
+
+                    <i data-lucide="users"></i>
+
+                    <span>Customers</span>
+
+                </button>
+
+                <button type="button"
+                        class="owner-nav-item"
+                        data-page="analytics"
+                        disabled>
+
+                    <i data-lucide="chart-no-axes-column"></i>
+
+                    <span>Analytics</span>
+
+                </button>
+
+            </nav>
+
+
+            <!-- ACCOUNT NAVIGATION -->
+
+            <p class="owner-nav-label">
+
+                ACCOUNT
+
+            </p>
+
+            <nav class="owner-navigation"
+                 aria-label="Account navigation">
+
+                <button type="button"
+                        class="owner-nav-item"
+                        data-page="settings"
+                        disabled>
+
+                    <i data-lucide="settings"></i>
+
+                    <span>Settings</span>
+
+                </button>
+
+                <a href="index.html"
+                   class="owner-nav-item">
+
+                    <i data-lucide="globe"></i>
+
+                    <span>Visit Website</span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- SIDEBAR FOOTER -->
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-plan">
+
+                    <i data-lucide="sparkles"></i>
+
+                    <div>
+
+                        <strong>Local Demo</strong>
+
+                        <small>No active subscription</small>
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="owner-logout"
+                        id="ownerLogout"
+                    >
+
+                    <i data-lucide="log-out"></i>
+
+                    <span>Logout</span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ==================================
+             MAIN WORKSPACE
+        =================================== -->
+
+        <main class="owner-main">
+
+
+            <!-- ==============================
+                 TOP NAVIGATION BAR
+            =============================== -->
+
+            <header class="owner-topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="mobile-menu-button"
+                            id="dashboardMenuToggle"
+                            aria-label="Toggle navigation"
+                            aria-controls="ownerSidebar"
+                            aria-expanded="false">
+
+                        <i data-lucide="menu"></i>
+
+                    </button>
+
+                    <div>
+
+                        <h2 id="dashboardPageTitle">
+
+                            Overview
+
+                        </h2>
+
+                        <p>
+
+                            Restaurant Management
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <!-- CONNECTION STATUS -->
+
+                    <div class="owner-connection"
+                         id="ownerConnection"
+                         role="status">
+
+                        <span class="connection-dot"></span>
+
+                        <span id="ownerConnectionText">
+
+                            Checking session...
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- NOTIFICATION BUTTON -->
+
+                    <button type="button"
+                            class="owner-icon-button"
+                            aria-label="Notifications coming soon"
+                            disabled>
+
+                        <i data-lucide="bell"></i>
+
+                    </button>
+
+
+                    <!-- OWNER PROFILE -->
+
+                    <div class="topbar-profile">
+
+                        <div class="owner-avatar"
+                             id="ownerAvatar">
+
+                            --
+
+                        </div>
+
+                        <div class="topbar-profile-info">
+
+                            <strong id="topbarOwnerName">
+
+                                Owner
+
+                            </strong>
+
+                            <small id="topbarOwnerRole">
+
+                                Account
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ==============================
+                 DASHBOARD CONTENT
+            =============================== -->
+
+            <div class="owner-content">
+
+
+                <!-- WELCOME SECTION -->
+
+                <section class="owner-welcome">
+
+                    <div>
+
+                        <span class="owner-section-label">
+
+                            <i data-lucide="sparkles"></i>
+
+                            RESTAURANT WORKSPACE
+
+                        </span>
+
+                        <h1>
+
+                            Welcome,
+
+                            <span id="welcomeOwnerName">
+
+                                Owner
+
+                            </span>!
+
+                        </h1>
+
+                        <p>
+
+                            Manage your restaurant,
+                            orders and performance
+                            from one place.
+
+                        </p>
+
+                    </div>
+
+                    <div class="dashboard-date">
+
+                        <i data-lucide="calendar-days"></i>
+
+                        <span id="dashboardDate">
+
+                            --
+
+                        </span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- DASHBOARD STATUS -->
+
+                <div class="owner-status-message"
+                     id="ownerStatusMessage"
+                     role="status"
+                     aria-live="polite"
+                     hidden>
+                </div>
+
+
+                <!-- ==========================
+                     RESTAURANT ACCOUNT CARD
+                =========================== -->
+
+                <section class="restaurant-overview-card">
+
+                    <div class="restaurant-overview-left">
+
+                        <div class="restaurant-large-icon">
+
+                            <i data-lucide="store"></i>
+
+                        </div>
+
+                        <div>
+
+                            <span class="restaurant-card-label">
+
+                                YOUR RESTAURANT
+
+                            </span>
+
+                            <h2 id="dashboardRestaurantName">
+
+                                Restaurant Name
+
+                            </h2>
+
+                            <p id="dashboardOwnerEmail">
+
+                                --
+
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="restaurant-account-status">
+
+                        <i data-lucide="shield-check"></i>
+
+                        <div>
+
+                            <strong id="accountStatusText">
+
+                                Verification pending
+
+                            </strong>
+
+                            <small id="dashboardOwnerRole">
+
+                                Account Role
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+<!-- =====================================
+     PART 18.3 - RESTAURANT PROFILE
+====================================== -->
+
+<section class="rp-section" id="restaurantProfile">
+
+    <div class="rp-heading">
+
+        <div>
+            <span class="rp-label">
+                RESTAURANT SETTINGS
+            </span>
+
+            <h2>Restaurant Profile</h2>
+
+            <p>
+                Manage your restaurant information.
+            </p>
+        </div>
+
+        <i data-lucide="store"></i>
+
+    </div>
+
+
+    <form id="restaurantProfileForm">
+
+        <div class="rp-grid">
+
+            <div class="rp-field rp-full">
+
+                <label for="rpName">
+                    Restaurant Name
+                </label>
+
+                <input
+                    type="text"
+                    id="rpName"
+                    maxlength="150"
+                    required
+                >
+
+            </div>
+
+
+            <div class="rp-field rp-full">
+
+                <label for="rpDescription">
+                    Description
+                </label>
+
+                <textarea
+                    id="rpDescription"
+                    rows="4"
+                    maxlength="250"
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="rp-field">
+
+                <label for="rpCity">
+                    City
+                </label>
+
+                <input
+                    type="text"
+                    id="rpCity"
+                    maxlength="100"
+                    required
+                >
+
+            </div>
+
+
+            <div class="rp-field">
+
+                <label for="rpCuisine">
+                    Cuisine
+                </label>
+
+                <input
+                    type="text"
+                    id="rpCuisine"
+                    maxlength="150"
+                    required
+                >
+
+            </div>
+
+
+            <div class="rp-field rp-full">
+
+                <label for="rpOpen">
+                    Restaurant Status
+                </label>
+
+                <select id="rpOpen">
+
+                    <option value="true">
+                        Open
+                    </option>
+
+                    <option value="false">
+                        Closed
+                    </option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+
+        <button
+            type="submit"
+            class="rp-save"
+            id="rpSaveButton"
+            disabled
+        >
+
+            <i data-lucide="save"></i>
+
+            Save Changes
+
+        </button>
+
+
+        <p
+            id="rpStatus"
+            class="rp-status"
+            role="status"
+        >
+            Loading restaurant profile...
+        </p>
+
+    </form>
+
+</section>
+
+<!-- END RESTAURANT PROFILE -->
+
+<!-- =====================================
+     PART 18.4 - MENU MANAGEMENT
+====================================== -->
+
+<section class="mm-section" id="menuManagement">
+
+    <div class="mm-heading">
+
+        <div>
+            <span class="mm-label">FOOD MANAGEMENT</span>
+            <h2>Menu Management</h2>
+            <p>Manage your restaurant food items.</p>
+        </div>
+
+        <button type="button" id="mmAdd" class="mm-primary">
+            + Add Item
+        </button>
+
+    </div>
+
+    <div class="mm-stats">
+
+        <div>
+            <span>Total Items</span>
+            <strong id="mmTotal">0</strong>
+        </div>
+
+        <div>
+            <span>Available</span>
+            <strong id="mmAvailable">0</strong>
+        </div>
+
+        <div>
+            <span>Unavailable</span>
+            <strong id="mmUnavailable">0</strong>
+        </div>
+
+    </div>
+
+    <input
+        type="search"
+        id="mmSearch"
+        placeholder="Search food items..."
+        aria-label="Search food items"
+        class="mm-search"
+    >
+
+    <p id="mmStatus" role="status">
+        Loading menu...
+    </p>
+
+    <div id="mmList" class="mm-list"></div>
+
+    <dialog id="mmModal" class="mm-modal">
+
+        <form id="mmForm">
+
+            <div class="mm-heading">
+                <h2 id="mmTitle">Add Food Item</h2>
+                <button type="button" id="mmClose"
+                    class="mm-secondary">Close</button>
+            </div>
+
+            <label for="mmName">Food Name</label>
+            <input id="mmName" maxlength="100" required>
+
+            <label for="mmDescription">Description</label>
+            <textarea id="mmDescription"
+                maxlength="500" rows="3" required></textarea>
+
+            <label for="mmPrice">Price (₹)</label>
+            <input type="number" id="mmPrice"
+                min="0.01" max="99999999.99"
+                step="0.01" required>
+
+            <label for="mmCategory">Category</label>
+            <input id="mmCategory" maxlength="50" required>
+
+            <label for="mmVegetarian">Food Type</label>
+            <select id="mmVegetarian">
+                <option value="true">Vegetarian</option>
+                <option value="false">Non-Vegetarian</option>
+            </select>
+
+            <label for="mmItemAvailable">Availability</label>
+            <select id="mmItemAvailable">
+                <option value="true">Available</option>
+                <option value="false">Unavailable</option>
+            </select>
+
+            <button type="submit" id="mmSave"
+                class="mm-primary">
+                Save Food Item
+            </button>
+
+            <p id="mmFormStatus" role="status"></p>
+
+        </form>
+
+    </dialog>
+
+</section>
+
+
+<!-- PART 19 - QR CODE GENERATOR -->
+
+<section class="rp-section" id="qrManagement">
+
+    <div class="rp-heading">
+        <div>
+            <span class="rp-label">SMART ORDERING</span>
+            <h2>Table QR Codes</h2>
+            <p>Generate QR codes for restaurant tables.</p>
+        </div>
+
+        <i data-lucide="qr-code"></i>
+    </div>
+
+    <div class="rp-field">
+
+        <label for="qrTableNumber">Table Number</label>
+
+        <input type="number"
+               id="qrTableNumber"
+               min="1"
+               max="100"
+               value="1">
+
+    </div>
+
+    <button type="button"
+            class="rp-save"
+            id="generateQR">
+
+        Generate QR Code
+
+    </button>
+
+    <div id="qrOutput"></div>
+
+    <p id="qrStatus" role="status"></p>
+
+    <a id="qrMenuLink"
+       target="_blank"
+       rel="noopener noreferrer"
+       hidden>
+
+        Open Customer Menu
+
+    </a>
+
+    <button type="button"
+            class="rp-save"
+            id="downloadQR"
+            hidden>
+
+        Download QR Code
+
+    </button>
+
+</section>
+
+<!-- END QR CODE GENERATOR -->
+
+<!-- =====================================
+     PART 20 - LIVE RESTAURANT OPERATIONS
+====================================== -->
+
+<section class="lo-section" id="liveOperations">
+
+    <div class="lo-heading">
+
+        <div>
+            <span class="lo-label">LIVE OPERATIONS</span>
+            <h2>Restaurant Analytics</h2>
+            <p>Real-time restaurant performance.</p>
+        </div>
+
+        <button type="button"
+                class="lo-button"
+                id="loRefresh">
+
+            Refresh Data
+
+        </button>
+
+    </div>
+
+    <p id="loConnection" role="status">
+        Connecting to restaurant server...
+    </p>
+
+    <div class="lo-stats">
+
+        <article class="lo-stat">
+            <i data-lucide="indian-rupee"></i>
+            <span>Completed Order Revenue</span>
+            <strong id="loRevenue">—</strong>
+        </article>
+
+        <article class="lo-stat">
+            <i data-lucide="shopping-bag"></i>
+            <span>Total Orders</span>
+            <strong id="loTotalOrders">—</strong>
+        </article>
+
+        <article class="lo-stat">
+            <i data-lucide="utensils"></i>
+            <span>Menu Items</span>
+            <strong id="loMenuItems">—</strong>
+        </article>
+
+        <article class="lo-stat">
+            <i data-lucide="clock"></i>
+            <span>Active Orders</span>
+            <strong id="loActiveOrders">—</strong>
+        </article>
+
+    </div>
+
+    <div class="lo-chart">
+
+        <h3>Weekly Revenue</h3>
+
+        <p>Served order value by order date</p>
+
+        <div class="lo-chart-container">
+            <canvas id="loRevenueChart"></canvas>
+        </div>
+
+    </div>
+
+    <div class="lo-heading lo-kitchen-heading">
+
+        <div>
+            <span class="lo-label">KITCHEN MANAGEMENT</span>
+            <h2>Live Kitchen</h2>
+            <p>Manage incoming customer orders.</p>
+        </div>
+
+        <span class="lo-live-badge">
+            Auto-refresh: 5s
+        </span>
+
+    </div>
+
+    <div class="lo-kitchen-stats">
+
+        <div>
+            New
+            <strong id="loNewCount">0</strong>
+        </div>
+
+        <div>
+            Preparing
+            <strong id="loPreparingCount">0</strong>
+        </div>
+
+        <div>
+            Ready
+            <strong id="loReadyCount">0</strong>
+        </div>
+
+        <div>
+            Served
+            <strong id="loServedCount">0</strong>
+        </div>
+
+    </div>
+
+    <div class="lo-board">
+
+        <div class="lo-column lo-new">
+
+            <h3>New Orders</h3>
+
+            <div id="loNewOrders"></div>
+
+        </div>
+
+        <div class="lo-column lo-preparing">
+
+            <h3>Preparing</h3>
+
+            <div id="loPreparingOrders"></div>
+
+        </div>
+
+        <div class="lo-column lo-ready">
+
+            <h3>Ready to Serve</h3>
+
+            <div id="loReadyOrders"></div>
+
+        </div>
+
+    </div>
+
+    <div class="lo-history">
+
+        <h3>Recent Orders</h3>
+
+        <div class="lo-table-wrapper">
+
+            <table class="lo-table">
+
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Table</th>
+                        <th>Items</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="loOrderHistory"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- END LIVE RESTAURANT OPERATIONS -->
+
+
+
+<!-- END MENU MANAGEMENT -->
+
+
+
+                <!-- ==========================
+                     STATISTICS CARDS
+                =========================== -->
+
+                <section class="owner-stats-grid"
+                         aria-label="Restaurant statistics">
+
+                    <!-- REVENUE -->
+
+                    <article class="owner-stat-card">
+
+                        <div class="stat-card-top">
+
+                            <div class="owner-stat-icon gold">
+
+                                <i data-lucide="indian-rupee"></i>
+
+                            </div>
+
+                            <span class="stat-period">
+
+                                All Time
+
+                            </span>
+
+                        </div>
+
+                        <p>Total Revenue</p>
+
+                        <h2 id="ownerTotalRevenue">
+
+                            —
+
+                        </h2>
+
+                        <small>
+
+                            Integration pending
+
+                        </small>
+
+                    </article>
+
+
+                    <!-- TOTAL ORDERS -->
+
+                    <article class="owner-stat-card">
+
+                        <div class="stat-card-top">
+
+                            <div class="owner-stat-icon blue">
+
+                                <i data-lucide="shopping-bag"></i>
+
+                            </div>
+
+                            <span class="stat-period">
+
+                                All Time
+
+                            </span>
+
+                        </div>
+
+                        <p>Total Orders</p>
+
+                        <h2 id="ownerTotalOrders">
+
+                            —
+
+                        </h2>
+
+                        <small>
+
+                            Integration pending
+
+                        </small>
+
+                    </article>
+
+
+                    <!-- MENU ITEMS -->
+
+                    <article class="owner-stat-card">
+
+                        <div class="stat-card-top">
+
+                            <div class="owner-stat-icon green">
+
+                                <i data-lucide="utensils"></i>
+
+                            </div>
+
+                            <span class="stat-period">
+
+                                Menu
+
+                            </span>
+
+                        </div>
+
+                        <p>Menu Items</p>
+
+                        <h2 id="ownerMenuItems">
+
+                            —
+
+                        </h2>
+
+                        <small>
+
+                            Integration pending
+
+                        </small>
+
+                    </article>
+
+
+                    <!-- PENDING ORDERS -->
+
+                    <article class="owner-stat-card">
+
+                        <div class="stat-card-top">
+
+                            <div class="owner-stat-icon orange">
+
+                                <i data-lucide="chef-hat"></i>
+
+                            </div>
+
+                            <span class="stat-period">
+
+                                Kitchen
+
+                            </span>
+
+                        </div>
+
+                        <p>Pending Orders</p>
+
+                        <h2 id="ownerPendingOrders">
+
+                            —
+
+                        </h2>
+
+                        <small>
+
+                            Integration pending
+
+                        </small>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ==========================
+                     ANALYTICS AND QUICK ACTIONS
+                =========================== -->
+
+                <section class="owner-middle-grid">
+
+
+                    <!-- REVENUE CHART -->
+
+                    <article class="owner-panel revenue-panel">
+
+                        <div class="owner-panel-header">
+
+                            <div>
+
+                                <h3>Revenue Overview</h3>
+
+                                <p>
+
+                                    Track restaurant performance
+
+                                </p>
+
+                            </div>
+
+                            <select id="ownerRevenuePeriod"
+                                    aria-label="Revenue period"
+                                    disabled>
+
+                                <option value="week">
+
+                                    Last 7 Days
+
+                                </option>
+
+                                <option value="month">
+
+                                    Last 30 Days
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="owner-chart-container">
+
+                            <canvas id="ownerRevenueChart"
+                                    aria-label="Revenue chart"
+                                    role="img"
+                                    hidden>
+                            </canvas>
+
+                            <div class="owner-empty-state"
+                                 id="ownerRevenueEmpty">
+
+                                <i data-lucide="chart-no-axes-column"></i>
+
+                                <h4>Revenue Analytics</h4>
+
+                                <p>
+
+                                    Analytics integration
+                                    is coming soon.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- QUICK ACTIONS -->
+
+                    <article class="owner-panel quick-actions-panel">
+
+                        <div class="owner-panel-header">
+
+                            <div>
+
+                                <h3>Quick Actions</h3>
+
+                                <p>
+
+                                    Manage your restaurant
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="owner-quick-actions">
+
+                            <button type="button"
+                                    class="owner-action"
+                                    data-action="add-menu"
+                                    disabled>
+
+                                <i data-lucide="plus-circle"></i>
+
+                                <span>
+
+                                    <strong>Add Menu Item</strong>
+
+                                    <small>Manage dishes</small>
+
+                                </span>
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </button>
+
+
+                            <button type="button"
+                                    class="owner-action"
+                                    data-action="view-orders"
+                                    disabled>
+
+                                <i data-lucide="shopping-bag"></i>
+
+                                <span>
+
+                                    <strong>View Orders</strong>
+
+                                    <small>Manage customer orders</small>
+
+                                </span>
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </button>
+
+
+                            <button type="button"
+                                    class="owner-action"
+                                    data-action="open-kitchen"
+                                    disabled>
+
+                                <i data-lucide="chef-hat"></i>
+
+                                <span>
+
+                                    <strong>Kitchen Display</strong>
+
+                                    <small>Track food preparation</small>
+
+                                </span>
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </button>
+
+
+                            <button type="button"
+                                    class="owner-action"
+                                    data-action="generate-qr"
+                                    disabled>
+
+                                <i data-lucide="qr-code"></i>
+
+                                <span>
+
+                                    <strong>Generate QR Code</strong>
+
+                                    <small>Create table menus</small>
+
+                                </span>
+
+                                <i data-lucide="chevron-right"></i>
+
+                            </button>
+
+                        </div>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ==========================
+                     RECENT ORDERS
+                =========================== -->
+
+                <section class="owner-panel recent-orders-panel">
+
+                    <div class="owner-panel-header">
+
+                        <div>
+
+                            <h3>Recent Orders</h3>
+
+                            <p>
+
+                                Latest restaurant activity
+
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="owner-outline-button"
+                                id="viewAllOrders"
+                                disabled>
+
+                            View All Orders
+
+                            <i data-lucide="arrow-right"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    <div class="owner-table-wrapper">
+
+                        <table class="owner-orders-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Order ID</th>
+
+                                    <th scope="col">Table</th>
+
+                                    <th scope="col">Items</th>
+
+                                    <th scope="col">Amount</th>
+
+                                    <th scope="col">Status</th>
+
+                                    <th scope="col">Time</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="ownerRecentOrders">
+
+                                <tr>
+
+                                    <td colspan="6">
+
+                                        <div class="owner-empty-state">
+
+                                            <i data-lucide="clipboard-list"></i>
+
+                                            <h4>Order Management</h4>
+
+                                            <p>
+
+                                                Restaurant-specific
+                                                order integration
+                                                is coming soon.
+
+                                            </p>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ==========================
+                     DASHBOARD FOOTER
+                =========================== -->
+
+                <footer class="owner-footer">
+
+                    <p>
+
+                        &copy;
+
+                        <span id="ownerFooterYear">2026</span>
+
+                        DineSmart. All rights reserved.
+
+                    </p>
+
+                    <span>
+
+                        Local Development Mode
+
+                    </span>
+
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <!-- ======================================
+         JAVASCRIPT LIBRARIES
+    ======================================= -->
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+
+    <!-- DASHBOARD JAVASCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+<script src="js/dashboard.js?v=9"></script>
+
+</body>
+
+</html>

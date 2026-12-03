@@ -1,0 +1,45 @@
+# Java and Maven
+target/
+*.class
+*.jar
+*.war
+
+# Backup files
+*.zip
+*.rar
+*.7z
+
+# Secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+application-secret.properties
+*.pem
+*.key
+*.p12
+*.jks
+
+# Database backups
+*.sql
+*.dump
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Dependencies
+node_modules/
+
+# Temporary files
+*.tmp
+*.swp

@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>DineSmart | Digital Menu</title>
+
+    <link rel="stylesheet" href="css/customer.css">
+<link rel="stylesheet" href="css/ai-chat.css">
+</head>
+
+<body>
+
+    <header class="customer-header">
+        <a href="index.html" class="brand">
+            Dine<span>Smart</span>
+        </a>
+
+        <span id="tableBadge">Digital Menu</span>
+    </header>
+
+    <main class="customer-container">
+
+        <section class="restaurant-heading">
+
+            <span class="gold-label">WELCOME TO</span>
+
+            <h1 id="restaurantName">Loading restaurant...</h1>
+
+            <p id="restaurantStatus"></p>
+
+        </section>
+
+        <section class="menu-section">
+
+            <h2>Explore Our Menu</h2>
+
+            <input type="search"
+                   id="menuSearch"
+                   placeholder="Search food items..."
+                   aria-label="Search food items">
+
+            <div id="customerMenu" class="menu-grid"></div>
+
+        </section>
+
+        <section class="cart-section">
+
+            <h2>Your Order</h2>
+
+            <div id="cartItems"></div>
+
+            <div class="cart-total">
+
+                <span>Total</span>
+
+                <strong id="cartTotal">₹0.00</strong>
+
+            </div>
+
+            <button id="placeOrder" disabled>
+                Place Order
+            </button>
+
+            <p id="orderStatus" role="status"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Powered by DineSmart
+    </footer>
+
+    <script src="js/customer.js"></script>
+    <script src="js/ai-chat.js"></script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login | DineSmart</title>
+
+    <link rel="stylesheet"
+          href="css/auth.css">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+
+</head>
+
+<body>
+
+    <header class="auth-header">
+
+        <a href="index.html" class="auth-logo">
+
+            <i data-lucide="chef-hat"></i>
+
+            Dine<span>Smart</span>
+
+        </a>
+
+        <a href="index.html" class="back-home">
+
+            <i data-lucide="arrow-left"></i>
+
+            Back to Home
+
+        </a>
+
+    </header>
+
+
+    <main class="auth-layout">
+
+        <!-- LEFT SIDE -->
+
+        <section class="auth-showcase">
+
+            <div class="auth-showcase-content">
+
+                <span class="auth-badge">
+
+                    <i data-lucide="sparkles"></i>
+
+                    Smart Restaurant Platform
+
+                </span>
+
+                <h1>
+                    Manage Your Restaurant.
+                    <span>Smarter.</span>
+                </h1>
+
+                <p>
+                    Everything your restaurant needs,
+                    in one powerful platform.
+                </p>
+
+                <div class="auth-features">
+
+                    <div>
+                        <i data-lucide="qr-code"></i>
+                        Digital QR Menus
+                    </div>
+
+                    <div>
+                        <i data-lucide="bot"></i>
+                        AI Powered Ordering
+                    </div>
+
+                    <div>
+                        <i data-lucide="chef-hat"></i>
+                        Live Kitchen Management
+                    </div>
+
+                    <div>
+                        <i data-lucide="chart-no-axes-column"></i>
+                        Advanced Sales Analytics
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT SIDE -->
+
+        <section class="auth-form-section">
+
+            <div class="auth-card">
+
+                <span class="auth-card-icon">
+
+                    <i data-lucide="lock-keyhole"></i>
+
+                </span>
+
+                <h2>Welcome Back!</h2>
+
+                <p class="auth-description">
+                    Login to your DineSmart account.
+                </p>
+
+                <div class="auth-tabs">
+
+                    <a href="login.html"
+                       class="active">
+                        Login
+                    </a>
+
+                    <a href="register.html">
+                        Register
+                    </a>
+
+                </div>
+
+
+                <form id="loginForm" method="post">
+
+                    <div class="auth-group">
+
+                        <label for="loginEmail">
+                            Email Address
+                        </label>
+
+                        <div class="auth-input">
+
+                            <i data-lucide="mail"></i>
+
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                name="email"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-group">
+
+                        <label for="loginPassword">
+                            Password
+                        </label>
+
+                        <div class="auth-input">
+
+                            <i data-lucide="lock"></i>
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="loginPassword"
+                                aria-label="Show password"
+                                aria-pressed="false">
+
+                                <i data-lucide="eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-options">
+
+                       <label class="remember-me">
+
+    <input type="checkbox"
+           name="remember"
+           disabled>
+
+    Remember me (Coming Soon)
+
+</label>
+
+                        <button
+                            type="button"
+                            id="forgotPassword"
+                            class="auth-text-button">
+
+                            Forgot Password?
+
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="auth-submit">
+
+                        Login to Dashboard
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </button>
+
+                    <div class="auth-status"
+                         id="loginStatus"
+                         role="status">
+                    </div>
+
+                </form>
+
+
+                <p class="auth-bottom-text">
+
+                    Don't have an account?
+
+                    <a href="register.html">
+                        Register Now
+                    </a>
+
+                </p>
+
+                <p class="auth-demo-note">
+    Local backend demo — use dummy credentials only.
+    Accounts are stored in the local database.
+</p>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="js/auth.js?v=2"></script>
+    
+
+</body>
+
+</html>

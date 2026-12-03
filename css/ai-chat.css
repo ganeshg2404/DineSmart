@@ -1,0 +1,186 @@
+
+/* =====================================
+   PART 21 - REAL AI CHATBOT
+===================================== */
+
+.ds-ai-widget,
+.ds-ai-widget * {
+    box-sizing: border-box;
+}
+
+.ds-ai-widget {
+    font-family: Arial, sans-serif;
+    color: #f5f7fa;
+}
+
+.ds-ai-launcher {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9998;
+    background: #f5b942;
+    color: #080d16;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 22px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 30px #0005;
+}
+
+.ds-ai-panel {
+    position: fixed;
+    right: 25px;
+    bottom: 90px;
+    z-index: 9999;
+    width: 390px;
+    max-width: calc(100vw - 30px);
+    height: 530px;
+    max-height: calc(100dvh - 110px);
+    display: flex;
+    flex-direction: column;
+    background: #111925;
+    border: 1px solid #3a4555;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 70px #0008;
+}
+
+.ds-ai-panel[hidden],
+.ds-ai-launcher[hidden] {
+    display: none !important;
+}
+
+.ds-ai-header {
+    background: #080d16;
+    padding: 18px;
+    border-bottom: 1px solid #293344;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ds-ai-header h3 {
+    color: #f5b942;
+    font-size: 17px;
+    margin: 0 0 6px;
+}
+
+.ds-ai-header p {
+    color: #9ca3af;
+    font-size: 12px;
+    margin: 0;
+}
+
+.ds-ai-close {
+    border: none;
+    background: transparent;
+    color: white;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+.ds-ai-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ds-ai-message {
+    max-width: 88%;
+    padding: 12px 15px;
+    border-radius: 13px;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.ds-ai-bot {
+    align-self: flex-start;
+    background: #202c3d;
+    color: #f5f7fa;
+}
+
+.ds-ai-user {
+    align-self: flex-end;
+    background: #f5b942;
+    color: #080d16;
+}
+
+.ds-ai-quick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding: 12px;
+}
+
+.ds-ai-quick button {
+    background: transparent;
+    color: #f5b942;
+    border: 1px solid #66552e;
+    padding: 8px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.ds-ai-form {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    border-top: 1px solid #293344;
+}
+
+.ds-ai-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #303b4c;
+    background: #080d16;
+    color: white;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.ds-ai-form button {
+    background: #f5b942;
+    color: #080d16;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ds-ai-widget button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.ds-ai-note {
+    color: #9ca3af;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.5;
+    padding: 0 12px 12px;
+    margin: 0;
+}
+
+@media (max-width: 500px) {
+
+    .ds-ai-launcher {
+        right: 15px;
+        bottom: 20px;
+    }
+
+    .ds-ai-panel {
+        right: 15px;
+        bottom: 80px;
+        width: calc(100vw - 30px);
+    }
+}

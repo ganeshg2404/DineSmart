@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register | DineSmart</title>
+
+    <link rel="stylesheet"
+          href="css/auth.css">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+
+</head>
+
+<body>
+
+    <header class="auth-header">
+
+        <a href="index.html" class="auth-logo">
+
+            <i data-lucide="chef-hat"></i>
+
+            Dine<span>Smart</span>
+
+        </a>
+
+        <a href="index.html" class="back-home">
+
+            <i data-lucide="arrow-left"></i>
+
+            Back to Home
+
+        </a>
+
+    </header>
+
+
+    <main class="auth-layout">
+
+        <!-- LEFT SIDE -->
+
+        <section class="auth-showcase">
+
+            <div class="auth-showcase-content">
+
+                <span class="auth-badge">
+
+                    <i data-lucide="sparkles"></i>
+
+                    Start Your Digital Journey
+
+                </span>
+
+                <h1>
+                    Your Restaurant.
+                    <span>Reimagined.</span>
+                </h1>
+
+                <p>
+                    Bring your menu, customers,
+                    orders and kitchen together
+                    with DineSmart.
+                </p>
+
+                <div class="auth-features">
+
+                    <div>
+                        <i data-lucide="check-circle"></i>
+                        Create Digital Menus
+                    </div>
+
+                    <div>
+                        <i data-lucide="check-circle"></i>
+                        Accept Online Orders
+                    </div>
+
+                    <div>
+                        <i data-lucide="check-circle"></i>
+                        Manage Your Kitchen
+                    </div>
+
+                    <div>
+                        <i data-lucide="check-circle"></i>
+                        Track Restaurant Performance
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- REGISTRATION FORM -->
+
+        <section class="auth-form-section">
+
+            <div class="auth-card register-card">
+
+                <span class="auth-card-icon">
+
+                    <i data-lucide="user-plus"></i>
+
+                </span>
+
+                <h2>Create Your Account</h2>
+
+                <p class="auth-description">
+                    Get started with DineSmart.
+                </p>
+
+                <div class="auth-tabs">
+
+                    <a href="login.html">
+                        Login
+                    </a>
+
+                    <a href="register.html"
+                       class="active">
+                        Register
+                    </a>
+
+                </div>
+
+
+                <form id="registerForm" method="post">
+
+                    <div class="auth-row">
+
+                        <div class="auth-group">
+
+                            <label for="ownerName">
+                                Full Name
+                            </label>
+
+                            <div class="auth-input">
+
+                                <i data-lucide="user"></i>
+
+                                <input
+                                    type="text"
+                                    id="ownerName"
+                                    name="ownerName"
+                                    placeholder="Your name"
+                                    autocomplete="name"
+                                    maxlength="100"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="auth-group">
+
+                            <label for="restaurantName">
+                                Restaurant Name
+                            </label>
+
+                            <div class="auth-input">
+
+                                <i data-lucide="store"></i>
+
+                                <input
+                                    type="text"
+                                    id="restaurantName"
+                                    name="restaurantName"
+                                    placeholder="Restaurant name"
+                                    autocomplete="organization"
+                                    maxlength="150"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-group">
+
+                        <label for="registerEmail">
+                            Email Address
+                        </label>
+
+                        <div class="auth-input">
+
+                            <i data-lucide="mail"></i>
+
+                            <input
+                                type="email"
+                                id="registerEmail"
+                                name="email"
+                                placeholder="Enter your email"
+                                autocomplete="email"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-row">
+
+                        <div class="auth-group">
+
+                            <label for="restaurantPhone">
+                                Phone Number
+                            </label>
+
+                            <div class="auth-input">
+
+                                <i data-lucide="phone"></i>
+
+                               <input
+    type="tel"
+    id="restaurantPhone"
+    name="phone"
+    placeholder="Coming Soon"
+    autocomplete="tel"
+    maxlength="20"
+    disabled>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="auth-group">
+
+                            <label for="restaurantCity">
+                                City
+                            </label>
+
+                            <div class="auth-input">
+
+                                <i data-lucide="map-pin"></i>
+
+                                <input
+    type="text"
+    id="restaurantCity"
+    name="city"
+    placeholder="Coming Soon"
+    maxlength="100"
+    disabled>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-group">
+
+                        <label for="registerPassword">
+                            Password
+                        </label>
+
+                        <div class="auth-input">
+
+                            <i data-lucide="lock"></i>
+
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                name="password"
+                                placeholder="Create password"
+                                autocomplete="new-password"
+                                minlength="12"
+                                maxlength="72"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="registerPassword"
+                                aria-label="Show password"
+                                aria-pressed="false">
+
+                                <i data-lucide="eye"></i>
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- PASSWORD STRENGTH -->
+
+                        <div class="password-strength">
+
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+
+                        </div>
+
+                        <small id="strengthText">
+                            Use at least 12 characters.
+                        </small>
+
+                    </div>
+
+
+                    <div class="auth-group">
+
+                        <label for="confirmPassword">
+                            Confirm Password
+                        </label>
+
+                        <div class="auth-input">
+
+                            <i data-lucide="lock"></i>
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                placeholder="Confirm password"
+                                autocomplete="new-password"
+                                required>
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                data-target="confirmPassword"
+                                aria-label="Show password"
+                                aria-pressed="false">
+
+                                <i data-lucide="eye"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-group">
+
+                        <label for="selectedPlan">
+    Subscription Plan (Coming Soon)
+</label>
+
+                        <div class="auth-input">
+
+                            <i data-lucide="credit-card"></i>
+
+                            <select
+                                id="selectedPlan"
+                                name="plan"
+                                disabled>
+
+                                <option value="starter">
+                                    Starter Plan
+                                </option>
+
+                                <option value="professional">
+                                    Professional Plan
+                                </option>
+
+                                <option value="enterprise">
+                                    Enterprise Plan
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <label class="remember-me demo-consent">
+
+    <input type="checkbox" required>
+
+    I understand that this creates a local
+    demonstration account. I will use dummy
+    credentials only.
+
+</label>
+
+
+                    <button
+                        type="submit"
+                        class="auth-submit">
+
+                        Create Account
+
+                        <i data-lucide="arrow-right"></i>
+
+                    </button>
+
+                    <div class="auth-status"
+                         id="registerStatus"
+                         role="status">
+                    </div>
+
+                </form>
+
+
+                <p class="auth-bottom-text">
+
+                    Already have an account?
+
+                    <a href="login.html">
+                        Login
+                    </a>
+
+                </p>
+
+                <p class="auth-demo-note">
+    Accounts are stored in the local database.
+    No subscription or payment will be processed.
+</p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="js/auth.js?v=3"></script>
+
+</body>
+
+</html>
