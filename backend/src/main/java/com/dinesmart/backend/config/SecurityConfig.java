@@ -35,13 +35,12 @@ import java.util.List;
 
 /* ==========================================
    DINESMART SECURITY CONFIGURATION
-   PART 18.4 - FAST TRACK UPDATED
+   PART 23 - CLOUD DEPLOYMENT UPDATE
 ========================================== */
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
-
 
     /* ======================================
        PASSWORD ENCODER
@@ -105,7 +104,6 @@ public class SecurityConfig {
 
     ) throws Exception {
 
-
         http
 
             /* CORS CONFIGURATION */
@@ -154,16 +152,59 @@ public class SecurityConfig {
             )
 
 
-            /* API AUTHORIZATION */
+            /* ==================================
+               AUTHORIZATION RULES
+            ================================== */
 
             .authorizeHttpRequests(auth -> auth
+
+
+                /* PUBLIC FRONTEND PAGES */
+
+                .requestMatchers(
+
+                    HttpMethod.GET,
+
+                    "/",
+
+                    "/index.html",
+
+                    "/login.html",
+
+                    "/register.html",
+
+                    "/dashboard.html",
+
+                    "/customer.html",
+
+                    "/favicon.ico"
+
+                ).permitAll()
+
+
+                /* PUBLIC STATIC RESOURCES */
+
+                .requestMatchers(
+
+                    HttpMethod.GET,
+
+                    "/css/**",
+
+                    "/js/**",
+
+                    "/images/**"
+
+                ).permitAll()
 
 
                 /* CORS PREFLIGHT */
 
                 .requestMatchers(
+
                     HttpMethod.OPTIONS,
+
                     "/api/**"
+
                 ).permitAll()
 
 
@@ -190,25 +231,40 @@ public class SecurityConfig {
 
                 ).denyAll()
 
+
+                /* PUBLIC CUSTOMER MENU */
+
+                .requestMatchers(
+
+                    HttpMethod.GET,
+
+                    "/api/customer/restaurants/*/menu"
+
+                ).permitAll()
+
+
                 /* PUBLIC CUSTOMER ORDERING */
 
-.requestMatchers(
-    HttpMethod.GET,
-    "/api/customer/restaurants/*/menu"
-).permitAll()
+                .requestMatchers(
 
-.requestMatchers(
-    HttpMethod.POST,
-    "/api/customer/restaurants/*/orders"
-).permitAll()
+                    HttpMethod.POST,
 
-/* PUBLIC AI ASSISTANT */
+                    "/api/customer/restaurants/*/orders"
 
-.requestMatchers(
-    HttpMethod.POST,
-    "/api/ai/chat/*",
-    "/api/ai/demo"
-).permitAll()
+                ).permitAll()
+
+
+                /* PUBLIC AI ASSISTANT */
+
+                .requestMatchers(
+
+                    HttpMethod.POST,
+
+                    "/api/ai/chat/*",
+
+                    "/api/ai/demo"
+
+                ).permitAll()
 
 
                 /* PUBLIC DEMO APIs */
@@ -238,7 +294,7 @@ public class SecurityConfig {
                 ).permitAll()
 
 
-                /* PROTECTED OWNER DASHBOARD */
+                /* PROTECTED OWNER DASHBOARD APIs */
 
                 .requestMatchers(
 
@@ -249,7 +305,7 @@ public class SecurityConfig {
                 ).hasRole("OWNER")
 
 
-                /* PROTECTED OWNER RESTAURANT & MENU */
+                /* PROTECTED OWNER APIs */
 
                 .requestMatchers(
 
@@ -405,8 +461,11 @@ public class SecurityConfig {
 
 
         source.registerCorsConfiguration(
+
                 "/api/**",
+
                 configuration
+
         );
 
 

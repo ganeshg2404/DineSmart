@@ -19,6 +19,12 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
+
+/* ==========================================
+   DINESMART - DEMO ORDER SERVICE
+   PART 23 - RESTAURANT ISOLATION
+========================================== */
+
 @Service
 @Transactional
 public class OrderService {
@@ -26,6 +32,7 @@ public class OrderService {
     private final OrderRepository orderRepository;
 
     private final MenuService menuService;
+
 
     public OrderService(
         OrderRepository orderRepository,
@@ -37,7 +44,10 @@ public class OrderService {
 
     }
 
-    // CREATE CUSTOMER ORDER
+
+    /* ======================================
+       CREATE DEMO CUSTOMER ORDER
+    ====================================== */
 
     public CustomerOrder createOrder(
         OrderRequest request
@@ -83,7 +93,10 @@ public class OrderService {
 
     }
 
-    // GET ALL ORDERS
+
+    /* ======================================
+       GET DEMO ORDERS ONLY
+    ====================================== */
 
     @Transactional(readOnly = true)
     public List<CustomerOrder> getOrders(
@@ -96,13 +109,15 @@ public class OrderService {
 
             orders =
                 orderRepository
-                    .findAllByOrderByIdAsc();
+                    .findByRestaurantIsNullOrderByIdAsc();
 
         } else {
 
             orders =
                 orderRepository
-                    .findByStatusOrderByIdAsc(status);
+                    .findByRestaurantIsNullAndStatusOrderByIdAsc(
+                        status
+                    );
 
         }
 
@@ -112,30 +127,43 @@ public class OrderService {
 
     }
 
-    // FIND ORDER ENTITY
+
+    /* ======================================
+       FIND DEMO ORDER ONLY
+    ====================================== */
 
     private CustomerOrderEntity findOrder(Long id) {
 
-        return orderRepository.findById(id)
+        return orderRepository
+            .findByIdAndRestaurantIsNull(id)
+
             .orElseThrow(() ->
                 new ResponseStatusException(
                     HttpStatus.NOT_FOUND,
-                    "Order not found"
+                    "Demo order not found"
                 )
             );
 
     }
 
-    // GET SINGLE ORDER
+
+    /* ======================================
+       GET SINGLE DEMO ORDER
+    ====================================== */
 
     @Transactional(readOnly = true)
     public CustomerOrder getOrder(Long id) {
 
-        return convertToModel(findOrder(id));
+        return convertToModel(
+            findOrder(id)
+        );
 
     }
 
-    // UPDATE KITCHEN ORDER STATUS
+
+    /* ======================================
+       UPDATE DEMO KITCHEN ORDER STATUS
+    ====================================== */
 
     public synchronized CustomerOrder updateStatus(
         Long id,
@@ -187,7 +215,10 @@ public class OrderService {
 
     }
 
-    // CONVERT ENTITY TO API MODEL
+
+    /* ======================================
+       CONVERT ENTITY TO API MODEL
+    ====================================== */
 
     private CustomerOrder convertToModel(
         CustomerOrderEntity entity
@@ -218,3 +249,6 @@ public class OrderService {
 
 }
 
+/* ==========================================
+   END OF DEMO ORDER SERVICE
+========================================== */

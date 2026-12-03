@@ -7,7 +7,7 @@
 
     "use strict";
 
-    const API = "http://127.0.0.1:8080/api/auth";
+    const API = window.DINESMART_CONFIG.API_BASE_URL + "/auth";
 
     const get = id => document.getElementById(id);
 
@@ -168,7 +168,7 @@
 
         try {
 
-            const response = await fetch(API + path, {
+            const response = await fetch(path === "/dashboard/profile" ? window.DINESMART_CONFIG.API_BASE_URL + path : API + path, {
 
                 ...options,
 
@@ -403,7 +403,7 @@
                 // VERIFY SERVER-SIDE SESSION
 
                 const currentUser = await 
-                apiRequest("/../dashboard/profile");
+                apiRequest("/dashboard/profile");
 
                 if (!currentUser?.success) {
 
@@ -739,7 +739,7 @@ async function checkExistingOwnerSession() {
 
         const response = await fetch(
 
-            "http://127.0.0.1:8080/api/dashboard/profile",
+            window.DINESMART_CONFIG.API_BASE_URL + "/dashboard/profile",
 
             {
 

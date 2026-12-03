@@ -13,7 +13,7 @@
        1. API CONFIGURATION
     ====================================== */
 
-    const API = "http://127.0.0.1:8080/api";
+    const API = window.DINESMART_CONFIG.API_BASE_URL;
 
     const SESSION_CHECK_INTERVAL = 30000;
 
@@ -1137,7 +1137,7 @@ if (ownerLogoutButton) {
 
     "use strict";
 
-    const API = "http://127.0.0.1:8080/api";
+    const API = window.DINESMART_CONFIG.API_BASE_URL;
 
     const get = id => document.getElementById(id);
 
@@ -1477,7 +1477,7 @@ if (ownerLogoutButton) {
 
     "use strict";
 
-    const API = "http://127.0.0.1:8080/api";
+    const API = window.DINESMART_CONFIG.API_BASE_URL;
 
     const get = id => document.getElementById(id);
 
@@ -1959,7 +1959,7 @@ if (ownerLogoutButton) {
         try {
 
             const response = await fetch(
-                "http://127.0.0.1:8080/api/owner/restaurant",
+                window.DINESMART_CONFIG.API_BASE_URL + "/owner/restaurant",
                 {
                     credentials: "include",
                     cache: "no-store"
@@ -2046,7 +2046,7 @@ if (ownerLogoutButton) {
 
     "use strict";
 
-    const API = "http://127.0.0.1:8080/api";
+    const API = window.DINESMART_CONFIG.API_BASE_URL;
 
     const get = id => document.getElementById(id);
 
@@ -2628,7 +2628,7 @@ if (ownerLogoutButton) {
 
     "use strict";
 
-    const API = "http://127.0.0.1:8080/api";
+    const API = window.DINESMART_CONFIG.API_BASE_URL;
 
     const oldButton = document.querySelector(
         "#logoutButton, #logoutBtn, #ownerLogout, " +

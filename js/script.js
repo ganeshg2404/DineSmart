@@ -1583,7 +1583,7 @@ if (document.readyState === "loading") {
 ========================================== */
 
 const DS_API_BASE_URL =
-    "http://localhost:8080/api";
+    window.DINESMART_CONFIG.API_BASE_URL;
 
 async function checkDineSmartBackend() {
 
@@ -1697,7 +1697,7 @@ function initDineSmartLiveMenu() {
 
 
     const MENU_API =
-        "http://localhost:8080/api/menu";
+        window.DINESMART_CONFIG.API_BASE_URL + "/menu";
 
     let searchTimer;
 
@@ -2124,7 +2124,7 @@ function initLiveKitchen() {
 
 
     const API =
-        "http://localhost:8080/api";
+        window.DINESMART_CONFIG.API_BASE_URL;
 
     let busy = false;
 
@@ -2691,7 +2691,7 @@ function initDineSmartContactAPI() {
 
 
     const CONTACT_API =
-        "http://localhost:8080/api/contact";
+        window.DINESMART_CONFIG.API_BASE_URL + "/contact";
 
 
     let submitting = false;

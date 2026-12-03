@@ -7,7 +7,7 @@
 
     "use strict";
 
-    const API = "http://127.0.0.1:8080/api";
+    const API = window.DINESMART_CONFIG.API_BASE_URL;
 
     const params = new URLSearchParams(
         window.location.search
